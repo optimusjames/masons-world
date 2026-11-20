@@ -2,6 +2,20 @@ import type { Experiment } from '@/app/types/experiments'
 
 export const experiments: Experiment[] = [
   {
+    slug: 'warm-pdx',
+    date: 'November 19, 2026',
+    title: 'Warm PDX',
+    description:
+      "Where to get warm in Portland, by day or by night, and when extra shelters may open. The City of Portland's six overnight shelters, open every night and all allowing pets, and Multnomah County's warm places by day (17 library branches and the Behavioral Health Resource Center) each get their own color and glyph. The next three nights of the National Weather Service forecast, refreshed hourly, sit beside the county's published thresholds for opening severe weather shelters, and a banner speaks up when a night crosses one, or when a cold night brings rain, with a button to what the county has actually opened. When snow is in the forecast, PBOT's snow and ice routes appear, and the header starts to snow. Near me finds the closest warm place and the closest overnight shelter.",
+    blurb:
+      'Warm places by day and by night, the next three nights against the shelter thresholds, and the plow routes when it snows.',
+    screenshot: '/screenshots/warm-pdx.png',
+    scope: '24 warm places · 6 overnight shelters · hourly forecast',
+    tags: ['Map', 'Leaflet', 'Portland', 'Winter', 'Live Data'],
+    theme: 'light',
+    category: 'Civic & Data',
+  },
+  {
     slug: 'ride-pdx',
     date: 'October 22, 2026',
     title: 'Ride PDX',

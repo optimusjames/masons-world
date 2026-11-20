@@ -31,6 +31,31 @@ date it last returned data.
 | Scooters (Lime) | Lime GBFS | D | no | `https://data.lime.bike/api/partners/v2/gbfs/portland/gbfs.json` (**404**, v1 too) | 2026-10-21 |
 | Groceries, cafes, libraries, viewpoints | OpenStreetMap via Overpass | C | no | `https://overpass-api.de/api/interpreter` (`out center tags`) | 2026-10-21 |
 | Walk + bike times, one-to-many | OSRM `table` service, foot and bike | C | no | `https://routing.openstreetmap.de/routed-bike/table/v1/driving/{o};{d1};...?sources=0&annotations=duration` (CORS open) | 2026-10-21 |
+| Warm spaces: libraries, daytime center (92 rows, filter `Status='Open'`) | Multnomah County, layer behind link.multco.us/warm-spaces | A | no | `https://services5.arcgis.com/x7DNZL1YqNQVNykA/arcgis/rest/services/GIS_Query_DRC/FeatureServer/0` (**request named fields only**, see note) | 2026-11-18 |
+| Overnight shelters (8 placemarks, beds/hours/operator) | City of Portland, Google My Maps | A | no | `https://www.google.com/maps/d/kml?mid=1Mu243jN550od6Awkvn8Y06b72kWUU1k&forcekml=1` | 2026-11-18 |
+| Snow & ice routes (9,763 segs, `Priority` A to D) | PBOT | A | no | `https://www.portlandmaps.com/arcgis/rest/services/Public/Snow_and_Ice/MapServer/1` | 2026-11-18 |
+| Snow level zones 250/500/750/1000 ft (raster) | PBOT | A | no | same service, sublayers 3 to 6, via `/export?layers=show:N&format=png8&transparent=true` | 2026-11-18 |
+| Severe weather shelters 2021–22 | Multnomah County | D | no | `.../Severe_Weather_Shelters_Multnomah_County/FeatureServer` (stale, last edit 2022-05-26) | 2026-11-18 |
+
+**Public layers can carry private fields.** Multnomah County's warm spaces
+layer is public and also holds staff names, personal cell numbers, emails, and
+facility notes. Never query it with `outFields=*`; ask for the fields the map
+needs by name, so the rest never reaches the repo. Check `?f=json` field lists
+for anything like this before pulling `*` from any operational layer.
+
+**The county's shelter "Open" flags are a snapshot of the last activation.**
+Every row shared `LastUpdated = 2026-02-17`. The City's own overnight shelter
+map (the KML above) is maintained as availability changes and already
+disagreed on two sites, so prefer it for overnight shelters.
+
+**Raster layers are still usable.** A MapServer raster sublayer cannot be
+queried, but `/export` with `bboxSR=3857&imageSR=3857` returns a PNG that a
+Leaflet `imageOverlay` pins at its corners without drift. Recolor in CSS
+rather than editing the file.
+
+**NWS gridpoint forecast** is keyless and wants a User-Agent:
+`api.weather.gov/points/{lat},{lng}` gives the forecast URL; Portland
+downtown is `gridpoints/PQR/113,104/forecast`.
 
 **PortlandMaps services are listed, not guessed.** `Public/COP_OpenData/MapServer`
 is referenced all over the web and returns `"Service not started"`. Hit

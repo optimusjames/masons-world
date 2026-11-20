@@ -10,6 +10,20 @@ This is a design sketchbook, not production software. There's no test suite and 
 
 ## Experiments
 
+### Warm PDX
+
+**November 19, 2026**
+
+![Warm PDX](./public/screenshots/warm-pdx.png)
+
+Where to get warm in Portland, by day or by night, and when extra shelters may open. The City of Portland's six overnight shelters, open every night and all allowing pets, and Multnomah County's warm places by day (17 library branches and the Behavioral Health Resource Center) each get their own color and glyph. The next three nights of the National Weather Service forecast, refreshed hourly, sit beside the county's published thresholds for opening severe weather shelters, and a banner speaks up when a night crosses one, or when a cold night brings rain, with a button to what the county has actually opened. When snow is in the forecast, PBOT's snow and ice routes appear, and the header starts to snow. Near me finds the closest warm place and the closest overnight shelter.
+
+**Tags:** Map - Leaflet - Portland - Winter - Live Data
+
+**[View Live →](https://masons-world.vercel.app/design-experiments/warm-pdx)**
+
+---
+
 ### Ride PDX
 
 **October 22, 2026**

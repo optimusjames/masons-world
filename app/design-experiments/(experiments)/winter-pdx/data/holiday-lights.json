@@ -1,0 +1,90 @@
+{
+  "note": "Hand-curated. Each entry is included only because its own operator publishes it on its own site, and every date below was read off that site on verifiedOn. Coordinates are from Nominatim, looked up by the address the operator gives. A list on a news or ticketing site is a lead, not a source.",
+  "verifiedOn": "2026-11-18",
+  "places": [
+    {
+      "id": "peacock-lane",
+      "name": "Peacock Lane",
+      "kind": "Street of lights",
+      "operator": "The residents of Peacock Lane",
+      "url": "https://www.peacocklane.org/",
+      "lat": 45.5180,
+      "lng": -122.6218,
+      "dates": "Dec 15 to 31",
+      "hours": "6 to 10 pm",
+      "note": "Walkers only on Dec 15 and 16. Free.",
+      "nights": [["2026-12-15", "2026-12-31"]],
+      "closed": []
+    },
+    {
+      "id": "zoolights",
+      "name": "ZooLights",
+      "kind": "Light festival",
+      "operator": "Oregon Zoo",
+      "url": "https://www.oregonzoo.org/lights",
+      "lat": 45.5098,
+      "lng": -122.7127,
+      "dates": "Nov 20 to Dec 31, select nights",
+      "hours": "From 4:30 pm",
+      "note": "Ticketed. Dark on Nov 24 to 26 and Christmas Day.",
+      "nights": [["2026-11-20", "2026-11-23"], ["2026-11-27", "2026-12-24"], ["2026-12-26", "2026-12-31"]],
+      "closed": []
+    },
+    {
+      "id": "grotto",
+      "name": "Christmas Festival of Lights",
+      "kind": "Light festival",
+      "operator": "The Grotto",
+      "url": "https://thegrotto.org/christmas/",
+      "lat": 45.5532,
+      "lng": -122.5709,
+      "dates": "Nov 27 to Dec 30",
+      "hours": "5 to 9:30 pm",
+      "note": "Ticketed. Closed Christmas Day.",
+      "nights": [["2026-11-27", "2026-12-30"]],
+      "closed": ["2026-12-25"]
+    },
+    {
+      "id": "square-tree",
+      "name": "Tree Lighting Ceremony",
+      "kind": "One night",
+      "operator": "Pioneer Courthouse Square",
+      "url": "https://www.thesquarepdx.org/",
+      "lat": 45.5189,
+      "lng": -122.6793,
+      "dates": "Nov 27",
+      "hours": "5:30 to 6:45 pm",
+      "note": "The 42nd annual lighting of the city's tree.",
+      "nights": [["2026-11-27", "2026-11-27"]],
+      "closed": []
+    },
+    {
+      "id": "winter-wonderland",
+      "name": "Winter Wonderland",
+      "kind": "Drive-through lights",
+      "operator": "Sunshine Division, at Portland International Raceway",
+      "url": "https://winterwonderlandportland.com/",
+      "lat": 45.5966,
+      "lng": -122.6966,
+      "dates": "Nov 27 to Dec 31",
+      "hours": "Mon to Thu 5 to 10 pm, Fri to Sun 4:30 to 11 pm",
+      "note": "Ticketed, benefits the Sunshine Division food bank.",
+      "nights": [["2026-11-27", "2026-12-31"]],
+      "closed": []
+    },
+    {
+      "id": "lan-su",
+      "name": "Dongzhi, the Winter Solstice",
+      "kind": "Lanterns",
+      "operator": "Lan Su Chinese Garden",
+      "url": "https://lansugarden.org/",
+      "lat": 45.5257,
+      "lng": -122.6730,
+      "dates": "Dec 4 to 30",
+      "hours": "Evening events on select nights",
+      "note": "Illuminated lion dances, lanterns, and a holiday bazaar.",
+      "nights": [["2026-12-04", "2026-12-30"]],
+      "closed": []
+    }
+  ]
+}

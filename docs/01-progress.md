@@ -10,6 +10,33 @@ This file tracks major changes and milestones in the project.
 
 ## November 2026
 
+**Warm PDX: where to get warm, and when extra shelters may open**
+The fourth map from the `/map` skill, and the winter twin of Cool PDX. The
+City's six overnight shelters and the county's warm places by day each get
+their own color and glyph, validated as a set with the plow blue. The next three nights of the NWS
+forecast, refreshed hourly, sit beside the county's published thresholds for
+opening severe weather shelters, and a banner with a "See what is open tonight"
+button appears when a night crosses one. PBOT's snow routes appear only when
+snow is in the forecast, and so does a light snowfall over the header; on
+ordinary days a small cup with rising steam sits there instead. A `?preview=`
+switch shows the shelter, outreach, and snow states on demand, labelled as a
+simulated forecast.
+
+It started as "Winter PDX" on a dark basemap, with holiday lights and PBOT's
+snow level rasters. Looking at it showed three audiences on one map (people who
+need a bed, families out for lights, drivers in a snowstorm), so it split: the
+lights become their own map, the snow line was cut as hard to read for how
+rarely it matters, the snow routes became conditional, and the ground went
+light for readability. The 600-bed headline went too, since it was the City's
+overnight capacity rather than tonight's vacancy or the county's 2,000-plus
+year-round beds.
+
+Two things worth remembering. The county's warm spaces layer is public and
+also carries staff names and personal cell numbers, so the build requests an
+explicit field list and those never reach the repo. And the county's overnight
+rows were a February snapshot that the City's own shelter map already
+contradicted, so overnight shelters come from the City.
+
 **Blog post, *Keep Moving*, and story-post guidance for the blog skill**
 New post on the McLoughlin / 99E speed reduction, told as a story about curiosity and momentum: one question to Vision Zero, a polite loop between city and state, a year that took a year and a half, and signs (and Waze) reading 40 by January 2026. The thesis is that the full route is rarely visible from the start, but the next question usually is. Image is the burned-out car from *Planes, Trains and Automobiles*. Several passes moved it from a process report to a story; those lessons went into `.claude/skills/blog-post/SKILL.md` as a "Story posts" section (no invented facts, no assigned confessions, compress procedure to moments, credit people by role, open on the idea) plus notes on late title renames and cropping pasted screenshots.
 

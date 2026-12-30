@@ -22,7 +22,8 @@ read from `.claude/skills/`, so those parts cannot drift from the site.
 Google Fonts sometimes returns font URLs that Next.js 16.1 could not parse, which
 failed builds at random. 16.5 fixes that along with a long list of security
 advisories. `pnpm-lock.yaml` had been ignored since February, so a deploy could
-install different versions than the ones tested here. It is tracked again.
+install different versions than the ones tested here. It is tracked again. MapLibre,
+which draws the base maps, also moved to 5.24.2 for a critical security fix.
 
 **Writing goes back to being the Blog**
 The nav, footer, home page, and blog index all say Blog, which is closer to what

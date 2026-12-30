@@ -5,8 +5,6 @@ dist
 debug-*.png
 *.log
 
-pnpm-lock.yaml
-
 # Claude Code
 .claude/worktrees/
 

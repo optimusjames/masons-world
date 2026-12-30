@@ -1,3 +1,8 @@
+---
+name: blog-post
+description: Set up and draft a blog post from the conversation, then edit it together.
+---
+
 # blog-post
 
 Draft a blog post from conversation context. Creates the markdown file with a placeholder image so it's immediately visible on the homepage and blog index.
@@ -114,7 +119,7 @@ Confirm:
 - Viewable at `/blog/{slug}`
 - Appears on homepage Blog column and blog index
 - Build passed
-- Remind: replace placeholder with real image at `public/blog/{slug}.{png,jpg,webp}`
+- Remind: replace placeholder with real image at `public/blog/{slug}.{png,jpg}`
 
 ## Image Selection
 

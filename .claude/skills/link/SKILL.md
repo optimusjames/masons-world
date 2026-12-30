@@ -1,6 +1,11 @@
+---
+name: link
+description: Save a link with a comment to the Finds page, with its title and thumbnail filled in.
+---
+
 # link
 
-Add a link to the Link Worthy page.
+Add a link to the Finds page (`/recommended`).
 
 ## Usage
 
@@ -20,7 +25,7 @@ Everything after the URL is your comment. URL must come first.
 3. Creates a markdown file in `app/(blog)/recommended/items/`
 4. For **web** links: uses `agent-browser` to take a screenshot (1200x630 viewport) and saves it to `public/screenshots/recommended/`
 5. For **pdf** links: no screenshot needed -- the PDF badge serves as the visual indicator
-6. Runs `npm run build` to trigger automatic thumbnail downloads for YouTube and GitHub links (oEmbed and OG image)
+6. Runs `pnpm build` to trigger automatic thumbnail downloads for YouTube and GitHub links (oEmbed and OG image)
 6. Reports back with what was created
 
 ## File Format
@@ -76,5 +81,5 @@ agent-browser close
 - No editing the comment -- write it exactly as the user said it
 - No confirmation needed -- just create and report back
 - Always use today's date (run `date +"%Y-%m-%d"` to get it)
-- After creating the file, run `npm run build` to verify and trigger thumbnail downloads
+- After creating the file, run `pnpm build` to verify and trigger thumbnail downloads
 - Keep it fast -- this is for capturing links in the moment

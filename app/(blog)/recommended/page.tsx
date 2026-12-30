@@ -46,7 +46,7 @@ export default async function RecommendedPage() {
         </p>
         <CurtainLink href="/blog" className={`${styles.indexMetaLink} ${styles.indexMetaLinkLeft}`} curtainTransition={true} curtainDirection="left">
           <Feather size={12} className={styles.indexMetaIcon} />
-          Writing
+          Blog
         </CurtainLink>
         <ul className={styles.recList}>
           {items.map((item) => (

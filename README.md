@@ -207,9 +207,9 @@ Interactive sticky note stack component. Post-it notes rendered from markdown fi
 ## Development
 
 ```bash
-npm run dev    # Start Next.js dev server on port 3000
-npm run build  # Build for production
-npm start      # Run production build
+pnpm dev      # Start Next.js dev server on port 3000
+pnpm build    # Build for production
+pnpm start    # Run production build
 ```
 
 ## Blog
@@ -229,7 +229,7 @@ Thumbnails resolve automatically at build time: YouTube via oEmbed, GitHub via O
 
 ## Docs
 
-Internal documentation and reference material. Markdown files in `docs/` with sidebar navigation, syntax highlighting, and table of contents.
+A look at how the site gets made, at `/docs`. Pages are markdown files in `docs/`, and a ` ```demo ` block in any of them places a live component from `app/(docs)/_components/demos/`.
 
 ---
 
@@ -248,7 +248,7 @@ Internal documentation and reference material. Markdown files in `docs/` with si
 │   ├── (blog)/blog/              # Blog index and post pages
 │   ├── (blog)/recommended/       # Recommended links page
 │   ├── (blog)/notes/             # Sticky note markdown files
-│   └── (docs)/docs/              # Docs viewer with sidebar nav
+│   └── (docs)/docs/              # How it's made: docs index and pages
 ├── lib/
 │   ├── experiments/data.ts       # Shared experiments metadata
 │   ├── blog/                     # Blog loader and types
@@ -295,13 +295,16 @@ Light TypeScript cleanup to make components handoff-ready. Catches real bugs and
 **`/promote`**
 Make a design experiment importable. Runs the full quality pipeline, extracts components, designs a public API, and creates a barrel export.
 
+**`/map`**
+Build a data map from a region and a question. Finds real public sources, stops for a person to choose, then scaffolds the map with its provenance recorded.
+
 **`/ship-experiment`**
 Ship a design experiment: screenshots with agent-browser, updates gallery and README, commits and pushes to GitHub.
 
 **Content:**
 
 **`/link`**
-Add a link to the Recommended page. Pass a URL and a comment -- the skill detects the source type (YouTube, GitHub, web), creates a markdown file, handles screenshots for web links, and runs a production build to trigger thumbnail downloads.
+Add a link to the Finds page. Pass a URL and a comment -- the skill detects the source type (YouTube, GitHub, web), creates a markdown file, handles screenshots for web links, and runs a production build to trigger thumbnail downloads.
 
 **`/blog-post`**
 Draft a blog post from conversation context. Creates markdown with a placeholder image, immediately visible on the homepage and blog index.

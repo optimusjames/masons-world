@@ -1,3 +1,8 @@
+---
+name: note
+description: Save a quick thought as a sticky note on the blog.
+---
+
 # note
 
 Quick-fire a sticky note from the command line.

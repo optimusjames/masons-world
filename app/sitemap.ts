@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { experiments } from '@/lib/experiments/data'
 import { getAllPosts } from '@/lib/blog/loadBlog'
-import { getNavCategories } from '@/lib/docs/loadDocs'
+import { getDocNav } from '@/lib/docs/loadDocs'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://masons-world.vercel.app'
@@ -28,13 +28,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }))
 
-  const docRoutes: MetadataRoute.Sitemap = getNavCategories().flatMap((category) =>
-    category.items.map((item) => ({
-      url: `${baseUrl}/docs/${item.slug}`,
-      changeFrequency: 'monthly' as const,
-      priority: 0.5,
-    }))
-  )
+  const docRoutes: MetadataRoute.Sitemap = getDocNav().map((item) => ({
+    url: `${baseUrl}${item.href}`,
+    changeFrequency: 'monthly' as const,
+    priority: 0.5,
+  }))
 
   return [...staticRoutes, ...blogRoutes, ...experimentRoutes, ...docRoutes]
 }

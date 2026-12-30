@@ -69,7 +69,7 @@ export default function BlogIndexContent({ posts, notes }: Props) {
         </CurtainLink>
       </div>
       <div className={styles.headerRow}>
-        <h1 className={styles.indexTitle}>Writing</h1>
+        <h1 className={styles.indexTitle}>Blog</h1>
         <div className={styles.stickyNotesWrapper}>
           <StickyNoteStack notes={notes} />
         </div>

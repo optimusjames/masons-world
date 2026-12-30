@@ -1,3 +1,8 @@
+---
+name: replace
+description: Swap a blog post's hero image and crop it to fit.
+---
+
 # replace
 
 Replace a blog post's hero image from natural language.

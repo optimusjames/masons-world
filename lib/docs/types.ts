@@ -3,6 +3,7 @@ export interface DocMetadata {
   slug: string
   order: number
   category: string
+  description?: string
 }
 
 export interface DocFile {
@@ -15,11 +16,6 @@ export interface DocNavItem {
   slug: string
   href: string
   description?: string
-}
-
-export interface DocNavCategory {
-  name: string
-  items: DocNavItem[]
 }
 
 export interface Heading {

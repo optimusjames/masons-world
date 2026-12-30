@@ -1,0 +1,109 @@
+/* One small page that improves as the stage changes. */
+.browser {
+  --ease: 0.7s cubic-bezier(0.3, 0.8, 0.3, 1);
+
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--ink);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-space-mono), monospace;
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-3);
+  transition: background var(--ease), box-shadow var(--ease);
+}
+
+.canvas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  aspect-ratio: 16 / 10;
+}
+
+.hero,
+.line,
+.card {
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface-2);
+  transition: transform var(--ease), border-radius var(--ease), border-color var(--ease),
+    background var(--ease), box-shadow var(--ease), width var(--ease);
+}
+
+.hero {
+  flex: 1.5;
+}
+
+.line {
+  width: 55%;
+  height: 12px;
+}
+
+.cards {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.browser[data-stage='sketch'] :is(.hero, .line, .card) {
+  border-style: dashed;
+  background: transparent;
+}
+
+.browser[data-stage='sketch'] .hero { transform: rotate(-1.4deg); }
+.browser[data-stage='sketch'] .line { width: 72%; transform: rotate(1.6deg) translateX(8px); }
+.browser[data-stage='sketch'] .card:nth-child(1) { transform: rotate(2.4deg) translateY(4px); }
+.browser[data-stage='sketch'] .card:nth-child(2) { transform: rotate(-3deg) translateY(-3px); }
+.browser[data-stage='sketch'] .card:nth-child(3) { transform: rotate(1.6deg) translateY(6px); }
+
+.browser:is([data-stage='polish'], [data-stage='ship']) :is(.hero, .card) {
+  border-color: transparent;
+  border-radius: 8px;
+}
+
+.browser:is([data-stage='polish'], [data-stage='ship']) .hero {
+  background: linear-gradient(120deg, #1f56c4, #4fc3a1);
+}
+
+.browser:is([data-stage='polish'], [data-stage='ship']) .line {
+  border-color: transparent;
+  border-radius: 6px;
+  background: var(--text-2);
+}
+
+.browser:is([data-stage='polish'], [data-stage='ship']) .card {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+}
+
+.browser[data-stage='ship'] .dot {
+  background: #4fc3a1;
+  box-shadow: 0 0 10px #4fc3a1;
+}
+
+.browser[data-stage='ship'] .card {
+  transform: translateY(-5px);
+}
+
+.browser[data-stage='ship'] .card:nth-child(2) { transition-delay: 90ms; }
+.browser[data-stage='ship'] .card:nth-child(3) { transition-delay: 180ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .browser {
+    --ease: 0s;
+  }
+}

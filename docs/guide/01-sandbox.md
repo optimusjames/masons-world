@@ -4,49 +4,29 @@ description: What this site is and how its parts fit together
 
 # The Sandbox
 
-This is a design playground that doubles as a portfolio. It's built with Next.js and evolved through conversation -- most of the code, content, and tooling was made by talking to Claude and iterating on what came back. The site has four main sections, each with its own conventions and workflow.
+This is a personal lab that doubles as a portfolio. Most of the code, content, and tooling came out of talking with Claude and refining what came back. Civic maps are the main focus now, along with design experiments and a blog.
 
-## The Sections
+## The Parts
 
-**Design Experiments** are self-contained pages where visual ideas get prototyped, refined, and sometimes promoted into reusable components. They start as rough sketches and move through a pipeline of audits and polish before shipping. The gallery at `/design-experiments` presents them as a body of work.
+**[Maps](/docs/guide/maps)** turn Portland's public data into something useful, like finding shade on a hot day or a warm place on a cold night.
 
-**Blog** is a markdown-driven editorial space with a warm, print-inspired aesthetic. Posts range from essays about working with AI to technical reflections on design decisions. The card grid, overlay heroes, and prose styling are all tuned for long-form reading.
+**[Design Experiments](/docs/guide/experiments)** are self-contained pages where a visual idea gets tried, refined, and sometimes reused. The maps live in this gallery too.
 
-**Sticky Notes** are quick captures -- single thoughts written in a handwritten typeface on colored cards. They stack in the corner of the blog index like Post-its on a desk. No titles, no categories, just a thought and a date.
+**[Blog](/docs/guide/blog)** is where opinions and ideas go, along with sticky notes for thoughts that only need a sentence.
 
-**Explore** (shown as "Finds" on the homepage) is a curated link collection with auto-fetched thumbnails and source badges. Drop a URL and a comment in a markdown file, and the build system handles the rest -- pulling titles from Open Graph, downloading thumbnails, detecting whether it's a YouTube video, GitHub repo, or web page.
+**[Finds](/recommended)** is a running list of links worth passing along.
 
-## How It's Made
+**[Skills](/docs/guide/skills)** are the commands that handle the repeat work.
 
-The site is built with Claude Code using a set of slash commands that map to each section. The workflow is conversational: describe what you want, iterate on the result, then use a command to formalize and ship it.
+## How a Change Happens
 
-The most common loops:
+1. We talk through an idea and build a first version.
+2. We look at it running locally and adjust it until it feels right.
+3. We check that the whole site still builds.
+4. We commit the change, push it to GitHub, and Vercel puts it live.
 
-- `/sketch` an idea, talk through iterations, `/ship-experiment` when it's ready
-- `/note` a quick thought mid-conversation, see it appear on the blog index
-- `/link` a link you found interesting, with a comment about why
-- `/blog-post` to draft something longer from the conversation context
+## What It Runs On
 
-The docs you're reading now are part of the site too -- markdown files in a `docs/` folder, rendered with a sidebar, table of contents, and syntax-highlighted code blocks.
+The site uses Next.js and TypeScript, with CSS Modules for most of the styling. Posts, notes, links, and these docs are all Markdown files in the same repository, so there is no database or separate editor to maintain.
 
-## Design System
-
-The site uses a small set of shared conventions across all sections:
-
-| Font | Role |
-|------|------|
-| Space Grotesk 700 | Headings everywhere (`--font-space-grotesk`) |
-| Lora 400 / italic | Body text, titles, subtitles (`--font-lora`) |
-| Space Mono | Meta, dates, monospace details (`--font-space-mono`) |
-| Michroma | Display accent in a few experiments (`--font-display`) |
-| Karla | Global body font (applied to `body`) |
-
-Colors are warm and dark by default (`--site-bg: #0b0b0b`, `--site-text: #F2EFEB`) with a cyan accent (`#8FF7F9`) for interactive elements. A light theme is available for experiments and the blog, activated through a `data-theme` attribute that flips CSS custom properties.
-
-The homepage was later redesigned onto a layered "ink" surface with a blue accent (`#4a8aff`) and a Space Grotesk + Space Mono type system; the warm/cyan palette above still governs the blog, gallery, and docs.
-
-Content width is capped at 900px (`--content-max`) across the blog, gallery, docs, and homepage.
-
-## What the Docs Cover
-
-The pages in this guide tell the story of each section: how it looks, how content flows through it, and how the workflow tools keep things moving. They're written for someone who wants to understand what they're looking at -- or pick up where the last conversation left off.
+Space Grotesk is used for headings and interface text, Space Mono for data and dates, and Lora for longer reading on the blog.

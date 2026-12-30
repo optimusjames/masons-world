@@ -5,7 +5,7 @@ description: Refine a design experiment in place until it's importable by other 
 
 # promote
 
-Make a design experiment importable. The experiment stays where it lives -- promote refines it in place and adds a public API so any page in the app can `import { Component } from '@/app/design-experiments/[name]'`.
+Make a design experiment importable. The experiment stays where it lives -- promote refines it in place and adds a public API so any page in the app can `import { Component } from '@/app/design-experiments/(experiments)/[name]'`.
 
 ## Usage
 
@@ -24,7 +24,7 @@ Assesses an experiment's current state, runs whatever pipeline passes are needed
 The sticky-notes experiment is the canonical example of a promoted experiment:
 
 ```
-app/design-experiments/sticky-notes/
+app/design-experiments/(experiments)/sticky-notes/
 ├── index.ts                    # Barrel: exports component, loader, types
 ├── page.tsx                    # Demo page (the experiment itself)
 ├── types.ts                    # Shared interfaces
@@ -35,7 +35,7 @@ app/design-experiments/sticky-notes/
 
 Consumer (blog page) imports directly from the experiment:
 ```tsx
-import { StickyNoteStack, getAllNotes } from '@/app/design-experiments/sticky-notes'
+import { StickyNoteStack, getAllNotes } from '@/app/design-experiments/(experiments)/sticky-notes'
 ```
 
 The experiment is the component library. No relocation needed.
@@ -191,7 +191,7 @@ Do NOT commit -- user will review first.
 
 ## Guidelines
 
-- The experiment stays in `app/design-experiments/[name]/`. Nothing gets moved out.
+- The experiment stays in `app/design-experiments/(experiments)/[name]/`. Nothing gets moved out.
 - The experiment page is both the demo and the source of truth.
 - Don't over-abstract. A consumer should be able to use the component with 1-2 props. More configuration can be added later.
 - If the component needs data loading, export the loader separately (like `getAllNotes` in sticky-notes). Keep data fetching out of the component itself.

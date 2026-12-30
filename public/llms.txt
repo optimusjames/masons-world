@@ -2,7 +2,7 @@
 
 > A Next.js sandbox for design experiments, blog posts, and documentation on building with AI agents.
 
-James Mason turns public data into interactive maps and tools that are fun to use and genuinely useful, and is exploring how far that can go. This is his design lab: the featured work is a set of Portland civic maps built on the city's open data, alongside wellness and utility experiments and a blog. Built with Next.js, TypeScript, and CSS Modules. Each experiment is self-contained. The blog covers the experience of designing and building software collaboratively with AI agents.
+James Mason turns public data into interactive maps and tools that are useful and fun to use. This is his design lab: the featured work is a set of Portland civic maps built on the city's open data, alongside wellness and utility experiments and a blog. Built with Next.js, TypeScript, and CSS Modules. Each experiment is self-contained. The blog covers the experience of designing and building software collaboratively with AI agents.
 
 Source: https://github.com/optimusjames/masons-world
 
@@ -25,6 +25,7 @@ Source: https://github.com/optimusjames/masons-world
 
 ## Blog
 
+- [Keep Moving](https://masons-world.vercel.app/blog/keep-moving): On curiosity, momentum, and not needing the whole map
 - [Salt to Taste](https://masons-world.vercel.app/blog/salt-to-taste): On fast tools, slow systems, and knowing what's worth changing
 - [Proof of Person](https://masons-world.vercel.app/blog/proof-of-person): On authenticity, AI simulation, and why being real means being knowable — not just verifiable
 - [Who's the Smartest?](https://masons-world.vercel.app/blog/whos-the-smartest): On vibe as intelligence, and why it's about to matter more
@@ -36,11 +37,13 @@ Source: https://github.com/optimusjames/masons-world
 
 ## Docs
 
+- [How It's Made](https://masons-world.vercel.app/docs): A visual index of how the maps, experiments, blog, and skills get built
+- [The Sandbox](https://masons-world.vercel.app/docs/guide/sandbox): What the site is and how its parts fit together
+- [Maps](https://masons-world.vercel.app/docs/guide/maps): How a question about Portland becomes a map, from public data to a live page
+- [Design Experiments](https://masons-world.vercel.app/docs/guide/experiments): How a rough sketch becomes a live page
+- [Blog](https://masons-world.vercel.app/docs/guide/blog): Where posts, sticky notes, and links come from
+- [Skills](https://masons-world.vercel.app/docs/guide/skills): The Claude Code commands behind the site, listed from the skill files
 - [Development Progress](https://masons-world.vercel.app/docs/progress): Major changes and milestones as the project evolves
-- [The Sandbox](https://masons-world.vercel.app/docs/guide/sandbox): How the design sandbox works
-- [Blog](https://masons-world.vercel.app/docs/guide/blog): How the blog is structured
-- [Design Experiments](https://masons-world.vercel.app/docs/guide/experiments): How design experiments are built and shipped
-- [Skills](https://masons-world.vercel.app/docs/guide/skills): Claude Code skill system used in this project
 
 ## Recommended
 

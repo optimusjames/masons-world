@@ -8,6 +8,7 @@ import { experiments, categoryId } from "@/lib/experiments/data";
 
 import Greeting from "./components/Greeting";
 import HomeNav from "./components/HomeNav";
+import HowItsMade from "./components/HowItsMade";
 import IdentityCard from "./components/IdentityCard";
 import LiveData from "./components/LiveData";
 import ShakeCard from "./components/ShakeCard";
@@ -140,13 +141,13 @@ export default async function Home() {
             </CurtainLink>
           </section>
 
-          {/* Secondary — Writing + Recommendations */}
+          {/* Secondary — Blog + Finds */}
           <section className={styles.secondary}>
             <div className={styles.subsection}>
               <div className={styles.subsectionHead}>
                 <div className={styles.subsectionTitleRow}>
                   <CurtainLink href="/blog" className={styles.eyebrowLink} curtainTransition={true}>
-                    Writing {caret}
+                    Blog {caret}
                   </CurtainLink>
                 </div>
                 <span className={styles.subsectionMeta}>Philosophy · Mindset · Tech</span>
@@ -199,6 +200,8 @@ export default async function Home() {
               </div>
             </div>
           </section>
+
+          <HowItsMade />
 
           <SiteFooter className={styles.homeFooter} />
         </div>

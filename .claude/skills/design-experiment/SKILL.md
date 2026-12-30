@@ -1,3 +1,8 @@
+---
+name: design-experiment
+description: Turn an idea or a sketch into a structured, gallery-ready experiment for review. Does not ship it.
+---
+
 # design-experiment
 
 Create a new design experiment in the sandbox. Follow with a description of what to build.
@@ -11,10 +16,10 @@ Create a new design experiment in the sandbox. Follow with a description of what
 
 ## Structure
 
-Every experiment lives at `app/design-experiments/[name]/` with:
+Every experiment lives at `app/design-experiments/(experiments)/[name]/` with:
 
 ```
-app/design-experiments/[name]/
+app/design-experiments/(experiments)/[name]/
 ├── page.tsx          # Main experiment (React component or iframe wrapper)
 ├── styles.css        # Scoped styles
 ├── components/       # Extract when page.tsx > 500 lines
@@ -39,7 +44,7 @@ export default function Page() {
 
 ## Steps
 
-1. Create the experiment files at `app/design-experiments/[name]/`, including:
+1. Create the experiment files at `app/design-experiments/(experiments)/[name]/`, including:
 
    **`page.tsx`** — must export `metadata` using the shared helper:
    ```tsx
@@ -64,7 +69,7 @@ export default function Page() {
    export default function OgImage() { return experimentOgImage('[name]') }
    ```
 
-2. Add entry to gallery at top of the experiments array in `app/design-experiments/page.tsx`:
+2. Add entry to gallery at top of the experiments array in `lib/experiments/data.ts`. The gallery, home page, sitemap, and OG image all read from it:
    ```tsx
    {
      slug: '[name]',
@@ -72,11 +77,12 @@ export default function Page() {
      title: '[Title]',
      description: '[2-3 sentence description]',
      screenshot: '/screenshots/[name].png',
-     tags: ['Tag1', 'Tag2', 'Tag3', 'Tag4']
+     tags: ['Tag1', 'Tag2', 'Tag3', 'Tag4'],
+     category: 'Civic & Data' // or 'Wellness & Movement', 'Tools & Craft'
    }
    ```
-3. Run `npm run build` to verify no errors
-4. Do NOT run `npm run dev` -- user will start the server
+3. Run `pnpm build` to verify no errors
+4. Do NOT run `pnpm dev` -- user will start the server
 5. Do NOT take screenshot or commit -- user will review first and use `/ship-experiment`
 
 ## Design Quality Bar

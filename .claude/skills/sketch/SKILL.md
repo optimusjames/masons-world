@@ -1,3 +1,8 @@
+---
+name: sketch
+description: Get a rough visual idea on screen fast, then iterate on how it feels.
+---
+
 # sketch
 
 Rapid visual prototyping. Paint with code — no architecture, no data layer, no framework opinions. Get ideas on screen fast and iterate until it feels right.

@@ -4,8 +4,8 @@ import { getAllNotes } from '@/app/design-experiments/(experiments)/sticky-notes
 import BlogIndexContent from '../_components/BlogIndexContent'
 
 export const metadata = {
-  title: 'Writing',
-  description: 'Essays, reflections, and creative writing — when the mood strikes',
+  title: 'Blog',
+  description: 'Opinions, ideas, and things worth talking through, when the mood strikes.',
 }
 
 export default function BlogIndex() {

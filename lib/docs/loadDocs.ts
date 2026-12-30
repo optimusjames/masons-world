@@ -5,7 +5,7 @@ import { docsDirectory, UNCATEGORIZED_LABEL } from './config'
 import { parseFileName } from './parseFileName'
 import { parseDocTitle } from './parseDocTitle'
 import { extractHeadings } from './extractHeadings'
-import type { DocFile, DocNavCategory, Heading } from './types'
+import type { DocFile, DocNavItem, Heading } from './types'
 
 function isExcluded(fileName: string): boolean {
   return fileName.startsWith('_') || fileName.startsWith('.')
@@ -72,39 +72,18 @@ function getAllDocs(): RawDoc[] {
   return docs
 }
 
-export function getNavCategories(): DocNavCategory[] {
+/** Every doc in reading order: the guide first, then root-level files like the log. */
+export function getDocNav(): DocNavItem[] {
   const docs = getAllDocs()
-  const categoryMap = new Map<string, DocNavCategory>()
+  const guide = docs.filter((d) => d.category !== UNCATEGORIZED_LABEL)
+  const root = docs.filter((d) => d.category === UNCATEGORIZED_LABEL)
 
-  for (const doc of docs) {
-    if (!categoryMap.has(doc.category)) {
-      categoryMap.set(doc.category, { name: doc.category, items: [] })
-    }
-    categoryMap.get(doc.category)!.items.push({
-      title: doc.title,
-      slug: doc.slug,
-      href: `/docs/${doc.slug}`,
-      description: doc.description,
-    })
-  }
-
-  // Put General first, then alphabetical
-  const categories = Array.from(categoryMap.values())
-  categories.sort((a, b) => {
-    if (a.name === UNCATEGORIZED_LABEL) return -1
-    if (b.name === UNCATEGORIZED_LABEL) return 1
-    return a.name.localeCompare(b.name)
-  })
-
-  return categories
-}
-
-export function getFirstDocSlug(): string | null {
-  const categories = getNavCategories()
-  if (categories.length > 0 && categories[0].items.length > 0) {
-    return categories[0].items[0].slug
-  }
-  return null
+  return [...guide, ...root].map((doc) => ({
+    title: doc.title,
+    slug: doc.slug,
+    href: `/docs/${doc.slug}`,
+    description: doc.description,
+  }))
 }
 
 export function getDocBySlug(slugParts: string[]): DocFile | null {
@@ -120,6 +99,7 @@ export function getDocBySlug(slugParts: string[]): DocFile | null {
       slug: doc.slug,
       order: doc.order,
       category: doc.category,
+      description: doc.description,
     },
     content: doc.content,
   }

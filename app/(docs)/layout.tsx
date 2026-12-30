@@ -1,13 +1,11 @@
-import { getNavCategories } from '@/lib/docs/loadDocs'
-import DocsSidebar from './_components/DocsSidebar'
+import { getDocNav } from '@/lib/docs/loadDocs'
+import DocsNav from './_components/DocsNav'
 import styles from './docs.module.css'
 
 export default function DocsLayout({ children }: { children: React.ReactNode }) {
-  const categories = getNavCategories()
-
   return (
     <div className={styles.docsLayout}>
-      <DocsSidebar categories={categories} />
+      <DocsNav items={getDocNav()} />
       <main className={styles.mainContent}>
         {children}
       </main>

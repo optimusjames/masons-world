@@ -142,7 +142,7 @@ html[data-curtain-transition][data-curtain-reverse]::view-transition-new(root) {
   }
 }
 
-/* Horizontal curtain: Writing → Explore (new page enters from right) */
+/* Horizontal curtain: Blog → Finds (new page enters from right) */
 html[data-curtain-direction="right"]::view-transition-old(root) {
   animation-name: wipeRightOut;
   animation-duration: 0.75s;
@@ -157,7 +157,7 @@ html[data-curtain-direction="right"]::view-transition-new(root) {
   z-index: 1;
 }
 
-/* Horizontal curtain: Explore → Writing (new page enters from left) */
+/* Horizontal curtain: Finds → Blog (new page enters from left) */
 html[data-curtain-direction="left"]::view-transition-old(root) {
   animation-name: wipeLeftOut;
   animation-duration: 0.75s;

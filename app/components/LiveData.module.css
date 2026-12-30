@@ -101,6 +101,31 @@
   color: var(--text-3, rgba(255, 255, 255, 0.46));
 }
 
+/* Beside the identity card: big enough to balance it, centered on its height */
+@media (min-width: 831px) {
+  .feed {
+    align-self: center;
+  }
+  .stack {
+    gap: 0.6rem;
+  }
+  .city {
+    font-size: 0.78rem;
+  }
+  .wicon {
+    font-size: 2.1rem;
+  }
+  .temp {
+    font-size: 2.1rem;
+  }
+  .aqiNum {
+    font-size: 1.95rem;
+  }
+  .aqiLabel {
+    font-size: 0.74rem;
+  }
+}
+
 /* Narrow screens: a single horizontal feed line */
 @media (max-width: 830px) {
   .feed {

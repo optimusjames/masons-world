@@ -7,7 +7,7 @@ import styles from './HomeNav.module.css'
 
 const LINKS = [
   { href: '/design-experiments', label: 'Design' },
-  { href: '/blog', label: 'Writing' },
+  { href: '/blog', label: 'Blog' },
   { href: '/recommended', label: 'Finds' },
   { href: '/docs', label: 'Docs' },
 ]

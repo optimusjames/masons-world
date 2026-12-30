@@ -12,7 +12,7 @@ export default function BackButton() {
 
   if (!shouldShow) return null
 
-  // Navigate to parent path: /design-experiments/retro-tech -> /design-experiments
+  // Navigate to parent path: /blog/keep-moving -> /blog
   const parentPath = pathname.replace(/\/[^/]+$/, '') || '/'
 
   return (

@@ -41,13 +41,13 @@ const michroma = Michroma({
 export const metadata: Metadata = {
   metadataBase: new URL('https://masons-world.vercel.app'),
   title: {
-    default: 'James Mason — Design Experiments & Writing',
+    default: 'James Mason — Design Experiments & Blog',
     template: '%s | James Mason',
   },
   description: 'James Mason explores design through code — interactive experiments, visual systems, and writing about building with AI agents.',
   authors: [{ name: 'James Mason' }],
   openGraph: {
-    title: 'James Mason — Design Experiments & Writing',
+    title: 'James Mason — Design Experiments & Blog',
     description: 'Interactive design experiments, visual systems, and writing about building with AI agents.',
     siteName: 'James Mason',
     type: 'website',

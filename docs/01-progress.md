@@ -8,6 +8,28 @@ This file tracks major changes and milestones in the project.
 
 ---
 
+## December 2026
+
+**Docs get a front door, and a way in from the home page**
+`/docs` used to redirect into this log, and on phones the menu hid behind an
+unlabeled button. It now opens on a visual index, and one nav works as a sidebar
+on wide screens and a tab bar on phones. A corner of the home page peels back to
+lead there. The guide gained a Maps page and lost its stale references. Its
+examples are live: real Green PDX layers, the real sticky notes, and a skill list
+read from `.claude/skills/`, so those parts cannot drift from the site.
+
+**Next.js 16.5, and a committed lockfile**
+Google Fonts sometimes returns font URLs that Next.js 16.1 could not parse, which
+failed builds at random. 16.5 fixes that along with a long list of security
+advisories. `pnpm-lock.yaml` had been ignored since February, so a deploy could
+install different versions than the ones tested here. It is tracked again.
+
+**Writing goes back to being the Blog**
+The nav, footer, home page, and blog index all say Blog, which is closer to what
+it is.
+
+---
+
 ## November 2026
 
 **Warm PDX: where to get warm, and when extra shelters may open**

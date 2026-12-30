@@ -1,3 +1,8 @@
+---
+name: ship-experiment
+description: Publish a finished experiment with a screenshot, gallery and README updates, a commit, and a push. Use only when the user asks to ship.
+---
+
 # ship-experiment
 
 Ship a design experiment with automated screenshot, updates, and commit workflow for Next.js sandbox.
@@ -40,7 +45,7 @@ Ship a design experiment with automated screenshot, updates, and commit workflow
 # 1. Start dev server and take screenshot
 pnpm dev &
 sleep 3
-agent-browser open "http://localhost:3000/experiment-name" --viewport 1280x720
+agent-browser open "http://localhost:3000/design-experiments/experiment-name" --viewport 1280x720
 agent-browser screenshot ./public/screenshots/experiment-name.png
 # Close browser and stop server
 
@@ -53,7 +58,7 @@ agent-browser screenshot ./public/screenshots/experiment-name.png
 #
 # So for any experiment with a map, add --headed to every call in the session:
 #
-#   agent-browser --session shot --headed open "http://localhost:3000/experiment-name"
+#   agent-browser --session shot --headed open "http://localhost:3000/design-experiments/experiment-name"
 #   agent-browser --session shot --headed wait 6000   # let tiles and data settle
 #   agent-browser --session shot --headed screenshot ./public/screenshots/experiment-name.png
 #   agent-browser --session shot --headed close
@@ -75,7 +80,7 @@ agent-browser screenshot ./public/screenshots/experiment-name.png
 # 4. Update README.md
 #    Move experiment section to top of list
 #    Update date to today's date
-#    Ensure links point to /experiment-name
+#    Ensure links point to /design-experiments/experiment-name
 
 # 5. Commit and push
 git add -A
@@ -91,7 +96,7 @@ git push
 
 ## Link Format
 
-Gallery (app/design-experiments/page.jsx):
+Gallery (`lib/experiments/data.ts`):
 ```jsx
 {
   slug: 'experiment-name',
@@ -99,24 +104,18 @@ Gallery (app/design-experiments/page.jsx):
   title: 'Experiment Name',
   description: '...',
   screenshot: '/screenshots/experiment-name.png',
-  tags: ['Tag1', 'Tag2']
+  tags: ['Tag1', 'Tag2'],
+  category: 'Tools & Craft'
 }
 ```
 
-Homepage (app/page.tsx):
-```jsx
-{
-  slug: 'experiment-name',
-  title: 'Experiment Name',
-  date: 'Feb 8, 2026',
-  screenshot: '/screenshots/experiment-name.png',
-}
-```
+The home page derives its featured maps from the same file, so it needs no edit.
 
-README.md - relative paths:
+README.md:
 ```markdown
-[![Experiment Name](./public/screenshots/experiment-name.png)](/experiment-name)
-**[View Live →](/experiment-name)**
+![Experiment Name](./public/screenshots/experiment-name.png)
+
+**[View Live →](https://masons-world.vercel.app/design-experiments/experiment-name)**
 ```
 
 ## Requirements
@@ -129,4 +128,4 @@ README.md - relative paths:
 - Screenshot size: 1280x720 (16:9 aspect ratio)
 - Move experiment to top of both gallery and README (most recently updated first)
 - Date should be today's date in format: "Month Day, Year"
-- Routes are `/experiment-name` (no dated folders)
+- Routes are `/design-experiments/experiment-name`

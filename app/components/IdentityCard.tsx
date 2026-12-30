@@ -60,7 +60,7 @@ export default function IdentityCard() {
             <h1 className={styles.name}>James Mason</h1>
             <p className={styles.role}>GIS &amp; Civic data · Portland, OR</p>
             <p className={styles.tagline}>
-              I turn public data into maps and tools that are fun to use and genuinely useful, and I&apos;m exploring how far that can go.
+              I turn public data into maps and tools that are useful and fun to use.
             </p>
             <LinkRow />
           </div>
@@ -82,7 +82,7 @@ export default function IdentityCard() {
         <div className={`${styles.face} ${styles.back}`} inert={!flipped}>
           <span className={styles.backLabel}>About</span>
           <p className={styles.bio}>
-            I work at the seam where public data meets city operations. This site is my open notebook, maps, essays, and experiments, a running record of what I&apos;m building and how I think.
+            I work where public data meets city operations. This site is my open notebook, with maps, blog posts, and experiments that show what I&apos;m building and how I think.
           </p>
           <div className={styles.backFoot}>
             <LinkRow />

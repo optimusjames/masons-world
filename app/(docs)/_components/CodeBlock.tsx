@@ -20,6 +20,7 @@ export default function CodeBlock({ className, children }: CodeBlockProps) {
         style={vscDarkPlus}
         customStyle={{
           margin: 0,
+          background: 'var(--surface)',
           borderRadius: '8px',
           padding: '16px',
           fontSize: '13px',

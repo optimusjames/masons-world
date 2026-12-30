@@ -160,6 +160,9 @@
 }
 
 .link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   font-family: var(--font-space-mono), monospace;
   font-size: 0.72rem;
   letter-spacing: 0.04em;

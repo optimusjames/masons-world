@@ -36,6 +36,7 @@ export default function HomeNav() {
         aria-label={open ? 'Close menu' : 'Open menu'}
         aria-expanded={open}
       >
+        <span className={styles.toggleLabel}>Menu</span>
         <svg className={styles.icon} viewBox="0 0 24 24" aria-hidden="true">
           <g className={styles.stars}>
             <line x1="5" y1="7" x2="12" y2="4.5" />
@@ -56,7 +57,7 @@ export default function HomeNav() {
         </svg>
       </button>
 
-      <div className={`${styles.panel}${open ? ' ' + styles.panelOpen : ''}`} role="menu" aria-hidden={!open}>
+      <div className={`${styles.panel}${open ? ' ' + styles.panelOpen : ''}`} role="menu" inert={!open}>
         {LINKS.map((l) => (
           <CurtainLink key={l.href} href={l.href} className={styles.panelLink} curtainTransition={true} role="menuitem">
             {l.label}

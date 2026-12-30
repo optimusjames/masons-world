@@ -2,11 +2,12 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
+import { GitHubIcon, LinkedInIcon } from './SocialIcons'
 import styles from './IdentityCard.module.css'
 
 const links = [
-  { href: 'https://github.com/optimusjames', label: 'GitHub' },
-  { href: 'https://www.linkedin.com/in/optimizationmason/', label: 'LinkedIn' },
+  { href: 'https://github.com/optimusjames', label: 'GitHub', Icon: GitHubIcon },
+  { href: 'https://www.linkedin.com/in/optimizationmason/', label: 'LinkedIn', Icon: LinkedInIcon },
 ]
 
 function LinkRow() {
@@ -21,6 +22,7 @@ function LinkRow() {
           className={styles.link}
           onClick={(e) => e.stopPropagation()}
         >
+          <l.Icon size={13} />
           {l.label}
         </a>
       ))}
